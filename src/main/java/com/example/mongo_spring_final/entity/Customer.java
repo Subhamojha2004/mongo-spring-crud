@@ -1,0 +1,26 @@
+package com.example.mongo_spring_final.entity;
+
+
+import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+@Data
+@Document(collection = "customers")
+public class Customer {
+
+    @Id
+    private String id;
+    private String name;
+    private String email;
+    private String city;
+
+    public Customer() {}
+
+    public Customer(String name, String email, String city) {
+        this.name = name;
+        this.email = email;
+        this.city = city;
+    }
+
+    // getters and setters
+}
